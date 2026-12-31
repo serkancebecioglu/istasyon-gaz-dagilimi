@@ -9,6 +9,7 @@ thermoType
     equationOfState perfectGas;
     specie          specie;
 }
+species         (C3H8 O2 N2);
 defaultSpecie   N2;
 // Sabit özgül ısı ve viskozite (ortam sıcaklığında gaz karışması için yeterli yaklaşım)
 C3H8 { specie { molWeight 44.097; } thermodynamics { Cp 1670; Hf 0; } transport { mu 8.0e-06; Pr 0.8; } }
