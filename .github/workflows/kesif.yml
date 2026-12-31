@@ -1,0 +1,22 @@
+name: kesif
+on: workflow_dispatch
+jobs:
+  kesif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: openfoam/openfoam10-paraview56
+      options: --user root
+    steps:
+      - name: Ortam ve örnek dosyalar
+        shell: bash
+        run: |
+          set +e
+          nproc; free -g | head -2
+          source /opt/openfoam10/etc/bashrc
+          echo "SURUM=$WM_PROJECT_VERSION"
+          which buoyantReactingFoam XiFoam reactingFoam blockMesh snappyHexMesh setFields topoSet createBaffles mapFields decomposePar
+          echo "=== buoyantReactingFoam ornekleri"; find $FOAM_TUTORIALS -path "*buoyantReactingFoam*" -maxdepth 6 -type d | head -40
+          echo "=== XiFoam ornekleri"; find $FOAM_TUTORIALS -path "*XiFoam*" -maxdepth 5 -type d | head -30
+          T=$(find $FOAM_TUTORIALS -path "*buoyantReactingFoam*" -name controlDict | head -1); K=$(dirname $(dirname $T)); echo "=== ORNEK: $K"; find $K -type f | sort
+          for f in $(find $K/constant $K/system -maxdepth 1 -type f | sort) $(find $K/0 $K/0.orig -maxdepth 1 -type f 2>/dev/null | sort); do echo "##### $f"; grep -v '^\s*//' $f | sed -n '8,400p' | grep -v '^\s*$' | head -150; done
