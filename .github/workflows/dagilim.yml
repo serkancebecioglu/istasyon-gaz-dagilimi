@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Çözüm (OpenFOAM 10)
         run: |
-          docker run --rm --user root -v "$PWD":/is -w /is openfoam/openfoam10-paraview56 bash -c "bash dagilim/Allrun ${{ inputs.sure }}"
+          docker run --rm --user root --entrypoint bash -v "$PWD":/is -w /is openfoam/openfoam10-paraview56 dagilim/Allrun "${{ inputs.sure }}"
           sudo chown -R "$(id -u)":"$(id -g)" dagilim
       - name: Özet
         run: |
