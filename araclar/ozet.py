@@ -29,7 +29,7 @@ def alan(yol, n=None):
     if not m: raise SystemExit(yol + ": okunamadı")
     adet = int(m.group(2)); g = s[m.end():]
     if m.group(1) == "vector":
-        a = np.array(re.findall(r"\(\s*(\S+)\s+(\S+)\s+(\S+)\s*\)", g)[:adet], dtype=float)
+        a = np.array(re.findall(r"\(\s*([^\s()]+)\s+([^\s()]+)\s+([^\s()]+)\s*\)", g)[:adet], dtype=float)
     else:
         a = np.array(g.split(")")[0].split()[:adet], dtype=float)
     if len(a) != adet: raise SystemExit(yol + ": %d bekleniyordu, %d okundu" % (adet, len(a)))
