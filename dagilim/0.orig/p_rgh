@@ -1,0 +1,12 @@
+FoamFile { format ascii; class volScalarField; object p_rgh; }
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 101325;
+boundaryField
+{
+    giris  { type fixedFluxPressure; value uniform 101325; }
+    cikis  { type prghPressure; p uniform 101325; value uniform 101325; }
+    zemin  { type fixedFluxPressure; value uniform 101325; }
+    ust    { type fixedFluxPressure; value uniform 101325; }
+    yanlar { type fixedFluxPressure; value uniform 101325; }
+    kaynak { type fixedFluxPressure; value uniform 101325; }
+}

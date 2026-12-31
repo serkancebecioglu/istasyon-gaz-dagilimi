@@ -1,0 +1,12 @@
+FoamFile { format ascii; class volScalarField; object epsilon; }
+dimensions      [0 2 -3 0 0 0 0];
+internalField   uniform 0.001;
+boundaryField
+{
+    giris  { type fixedValue; value uniform 0.001; }
+    cikis  { type inletOutlet; inletValue uniform 0.001; value uniform 0.001; }
+    zemin  { type epsilonWallFunction; value uniform 0.001; }
+    ust    { type zeroGradient; }
+    yanlar { type zeroGradient; }
+    kaynak { type fixedValue; value uniform 1e-5; }
+}

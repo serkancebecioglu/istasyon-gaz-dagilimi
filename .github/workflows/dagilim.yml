@@ -1,0 +1,33 @@
+name: dagilim
+on:
+  workflow_dispatch:
+    inputs:
+      sure:
+        description: "Benzetim süresi (s)"
+        default: "120"
+jobs:
+  dagilim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Çözüm (OpenFOAM 10)
+        run: |
+          docker run --rm --user root -v "$PWD":/is -w /is openfoam/openfoam10-paraview56 bash -c "bash dagilim/Allrun ${{ inputs.sure }}"
+          sudo chown -R "$(id -u)":"$(id -g)" dagilim
+      - name: Özet
+        run: |
+          pip install --quiet numpy matplotlib
+          python3 araclar/ozet.py dagilim cikti
+          cat cikti/ozet.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Günlükler (hata olursa da)
+        if: always()
+        run: |
+          mkdir -p cikti/gunluk && cp dagilim/log.* cikti/gunluk/ 2>/dev/null || true
+          tail -25 dagilim/log.cozucu 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dagilim-sonuc
+          path: cikti
+          retention-days: 30

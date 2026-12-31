@@ -1,0 +1,14 @@
+FoamFile { format ascii; class dictionary; object fvSolution; }
+solvers
+{
+    "(rho|G)"      { solver PCG; preconditioner DIC; tolerance 0; relTol 0.1; }
+    "(rho|G)Final" { $rho; tolerance 1e-05; relTol 0; }
+    U              { solver smoothSolver; smoother symGaussSeidel; tolerance 0; relTol 0.1; maxIter 50; }
+    UFinal         { $U; relTol 0; tolerance 1e-05; }
+    "(k|epsilon).*" { $UFinal; }
+    p_rgh          { solver GAMG; tolerance 0; relTol 0.05; smoother GaussSeidel; }
+    p_rghFinal     { $p_rgh; tolerance 1e-06; relTol 0; }
+    "(h|Yi|O2|N2|C3H8).*" { solver PBiCGStab; preconditioner DILU; tolerance 1e-7; relTol 0; }
+}
+PIMPLE { nOuterCorrectors 1; nCorrectors 2; nNonOrthogonalCorrectors 0; momentumPredictor yes; }
+relaxationFactors { equations { ".*" 1; } }

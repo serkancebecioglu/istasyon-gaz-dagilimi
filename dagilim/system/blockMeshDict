@@ -1,0 +1,13 @@
+FoamFile { format ascii; class dictionary; object blockMeshDict; }
+// Alan: 60 m (x, rüzgâr yönü) × 40 m (y) × 12 m (z). Zemin z = 0. Zemine doğru sıklaşan ağ.
+convertToMeters 1;
+vertices ( (0 0 0) (60 0 0) (60 40 0) (0 40 0) (0 0 12) (60 0 12) (60 40 12) (0 40 12) );
+blocks ( hex (0 1 2 3 4 5 6 7) (120 80 28) simpleGrading (1 1 8) );
+boundary
+(
+    giris  { type patch; faces ((0 4 7 3)); }
+    cikis  { type patch; faces ((1 2 6 5)); }
+    zemin  { type wall;  faces ((0 3 2 1)); }
+    ust    { type patch; faces ((4 5 6 7)); }
+    yanlar { type patch; faces ((0 1 5 4) (3 7 6 2)); }
+);
