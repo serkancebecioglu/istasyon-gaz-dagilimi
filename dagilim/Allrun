@@ -5,6 +5,9 @@ cd "$(dirname "$0")"
 source /opt/openfoam10/etc/bashrc || true
 SURE=${1:-120}
 sed -i "s/^endTime .*/endTime         $SURE;/" system/controlDict
+# son an mutlaka yazılsın: süre 30'un katıysa 30 s aralık, değilse tek yazım (sürenin sonunda)
+ARALIK=$(awk -v s="$SURE" 'BEGIN { print (s >= 30 && s % 30 == 0) ? 30 : s }')
+sed -i "s/^writeInterval .*/writeInterval   $ARALIK;/" system/controlDict
 calis() { echo "== $*"; "$@" > "log.$1" 2>&1 || { tail -40 "log.$1"; exit 1; }; }
 calis blockMesh
 calis topoSet
